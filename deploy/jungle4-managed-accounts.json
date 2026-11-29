@@ -83,7 +83,7 @@
 				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
 				"ram": "not auto-bought"
 			},
-			"min_ms": 5000,
+			"min_ms": 12000,
 			"min_kb": 500,
 			"inc_ms": 20000,
 			"inc_kb": 5000,

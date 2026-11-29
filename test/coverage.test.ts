@@ -55,6 +55,11 @@ describe('every account our apps and games rely on is covered (cxvh89)', () => {
 		expect(names).not.toContain('rsfui4ahy.gm');
 	});
 
+	it('keeps the RNG oracle signer CPU floor at the approved 12 seconds', () => {
+		const signer = inventory.managed.find((row) => row.account === '5ip24l2kc.gm');
+		expect(signer?.min_ms).toBe(12_000);
+	});
+
 	for (const row of inventory.managed) {
 		it(`dry run: a drained ${row.account} gets CPU and NET back above its floor`, () => {
 			const account = managed(row);
