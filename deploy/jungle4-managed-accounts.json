@@ -28,7 +28,7 @@
 		{
 			"account": "5ip24l2kc.gm",
 			"usedBy": "RNG oracle signer @2 (GCP rng-oracle@2)",
-			"min_ms": 5000,
+			"min_ms": 12000,
 			"min_kb": 500,
 			"inc_ms": 20000,
 			"inc_kb": 5000,
