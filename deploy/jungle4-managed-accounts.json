@@ -84,7 +84,7 @@
 				"ram": "not auto-bought"
 			},
 			"min_ms": 12000,
-			"min_kb": 500,
+			"min_kb": 3000,
 			"inc_ms": 20000,
 			"inc_kb": 5000,
 			"max_fee": "3.0000 EOS",
@@ -104,15 +104,15 @@
 			"usedBy": "RNG oracle contract (cycle RAM)",
 			"pays": {
 				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
-				"ram": "not auto-bought"
+				"ram": "provider payer rsfui4ahy.gm (buyrambytes below min_ram_kb)"
 			},
 			"min_ms": 20,
 			"min_kb": 5,
 			"inc_ms": 50,
 			"inc_kb": 10,
 			"max_fee": "0.2500 EOS",
-			"min_ram_kb": 0,
-			"inc_ram_kb": 0,
+			"min_ram_kb": 100,
+			"inc_ram_kb": 10,
 			"ram_daily_max_fee": 0,
 			"authority": [
 				{
@@ -165,7 +165,7 @@
 			"inc_ms": 150,
 			"inc_kb": 20,
 			"max_fee": "0.2500 EOS",
-			"min_ram_kb": 20,
+			"min_ram_kb": 1000,
 			"inc_ram_kb": 10,
 			"ram_daily_max_fee": 0,
 			"authority": [
