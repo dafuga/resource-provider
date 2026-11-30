@@ -55,6 +55,17 @@ describe('every account our apps and games rely on is covered (cxvh89)', () => {
 		expect(names).not.toContain('rsfui4ahy.gm');
 	});
 
+	it('keeps the RNG signer, oracle, and Frontier floors aligned with Pages readiness (r36ap9)', () => {
+		const signer = inventory.managed.find((row) => row.account === '5ip24l2kc.gm');
+		const oracle = inventory.managed.find((row) => row.account === 'rngoracle.gm');
+		const frontier = inventory.managed.find((row) => row.account === 'rngfront.gm');
+		expect(signer?.min_ms).toBe(12_000);
+		expect(signer?.min_kb).toBe(3_000);
+		expect(oracle?.min_ram_kb).toBe(100);
+		expect(oracle?.inc_ram_kb).toBe(10);
+		expect(frontier?.min_ram_kb).toBe(1_000);
+	});
+
 	for (const row of inventory.managed) {
 		it(`dry run: a drained ${row.account} gets CPU and NET back above its floor`, () => {
 			const account = managed(row);
