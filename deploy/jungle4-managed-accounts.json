@@ -1273,6 +1273,29 @@
 			]
 		},
 		{
+			"account": "rngqapntsaaa",
+			"role": "sponsorship canary QA points issuer",
+			"usedBy": "Jungle 4 points fixtures for the blackjack, craps, lottery, and poker sponsorship canaries",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner and active",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
 			"account": "rngqaraceaaa",
 			"role": "sponsorship canary QA actor",
 			"usedBy": "racing production sponsorship canary on harbor-mbp-2",
