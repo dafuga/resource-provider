@@ -1,6 +1,6 @@
 #!/bin/bash
 # Installs the committed HEAD of this repo as the scheduled coverage check and the alert relay
-# on the primary Mac (the only computer signed in to gcloud). Read-only against the provider
+# on the primary Mac (which has the NUC SSH route). Read-only against the provider
 # and the chain. Rerun after merging inventory changes.
 # Rollback: point ~/.local/share/rp-coverage/current at the previous release, and copy back
 # the relay.py.before-<sha> backup printed below.

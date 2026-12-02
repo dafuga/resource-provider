@@ -3,7 +3,7 @@
 // It signs nothing and writes nothing on chain or on the provider.
 // Usage: bun scripts/coverage-check.ts [--json] [--provider-file <file>] [rpc-url]
 // --provider-file takes {"managed": [...], "serviceActive": true}; without it the provider
-// is read over IAP SSH (service state and GET /v2/resource/manager/list).
+// is read over SSH on dcnuc3 (service state and GET /v2/resource/manager/list).
 // Exit 0 covered, 1 findings, 2 the check itself could not run.
 import { APIClient } from '@wharfkit/antelope';
 
@@ -11,17 +11,14 @@ import { checkCoverage, type Observation, type ProviderState } from '../src/lib/
 import { inventory } from '../src/lib/coverage/inventory';
 
 const RPCS = ['https://jungle4.greymass.com', 'https://jungle4.cryptolions.io'];
-const GCLOUD = process.env.GCLOUD ?? '/opt/homebrew/bin/gcloud';
+const NUC_SSH_CONF = process.env.NUC_SSH_CONF ?? `${process.env.HOME}/chief-of-staff/ssh/nuc.conf`;
 const MARK = '__RP_PROVIDER__';
 const REMOTE = `echo ${MARK} $(systemctl is-active resource-provider); curl -sS --fail -m 15 http://127.0.0.1:3002/v2/resource/manager/list`;
 
 function readProvider(): ProviderState {
-	const result = Bun.spawnSync(
-		[GCLOUD, 'compute', 'ssh', 'buildflexity-app', '--project=buildflexity-app']
-			.concat(['--zone=northamerica-northeast1-a', '--tunnel-through-iap', '--quiet'])
-			.concat([`--command=${REMOTE}`]),
-		{ timeout: 120_000 }
-	);
+	const result = Bun.spawnSync(['/usr/bin/ssh', '-F', NUC_SSH_CONF, 'dcnuc3', REMOTE], {
+		timeout: 120_000
+	});
 	const lines = result.stdout.toString().split('\n');
 	const at = lines.findIndex((line) => line.startsWith(MARK));
 	if (at < 0) throw new Error(`could not reach the provider VM (exit ${result.exitCode})`);
