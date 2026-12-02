@@ -811,6 +811,604 @@
 					"location": "not recorded"
 				}
 			]
+		},
+		{
+			"account": "rngqafrntaaa",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "frontier production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqafrntaab",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "frontier production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqaaethaaa",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "aetherroll production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqaaethaab",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "aetherroll production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqabljkaaa",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "blackjack production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqabljkaab",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "blackjack production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqacardaaa",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "card production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqacardaab",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "card production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqacrpsaaa",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "craps production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqacrpsaab",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "craps production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqalaneaaa",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "lane-legacy production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqalaneaab",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "lane-legacy production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqalottaaa",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "lottery production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqalottaab",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "lottery production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqapcaraaa",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "pig-care production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqapcaraab",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "pig-care production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqapkmnaaa",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "pokemon production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqapkmnaab",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "pokemon production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqapokraaa",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "poker production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqapokraab",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "poker production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqaraceaaa",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "racing production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqaraceaab",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "racing production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqatamaaaa",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "tamagotchi production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqatamaaab",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "tamagotchi production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqafateaaa",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "fatebound production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
+		},
+		{
+			"account": "rngqafateaab",
+			"role": "sponsorship canary QA actor",
+			"usedBy": "fatebound production sponsorship canary on harbor-mbp-2",
+			"pays": {
+				"cpu_net": "provider payer rsfui4ahy.gm (PowerUp, renewed before expiry)",
+				"ram": "not auto-bought"
+			},
+			"min_ms": 5,
+			"min_kb": 5,
+			"inc_ms": 10,
+			"inc_kb": 10,
+			"max_fee": "0.2500 EOS",
+			"min_ram_kb": 0,
+			"inc_ram_kb": 0,
+			"ram_daily_max_fee": 0,
+			"authority": [
+				{
+					"permission": "owner/active and game-scoped authority",
+					"location": "host-local QA signer storage on harbor-mbp-2"
+				}
+			]
 		}
 	],
 	"selfManaged": [
