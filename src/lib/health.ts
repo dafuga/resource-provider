@@ -13,6 +13,8 @@ export interface AccountHealthOptions {
 	role: 'payer' | 'managed';
 	// The account's CPU minimum in microseconds (min_ms * 1000).
 	minCpuUs: number;
+	// The account's NET minimum in bytes (min_kb * 1000).
+	minNetBytes?: number;
 	// The account's powerup orders, for the lease-expiry check.
 	orders?: PowerupOrder[];
 	now?: number;
@@ -34,6 +36,10 @@ export function getAvailableCpuUs(data: API.v1.AccountObject): number {
 	return Number(data.cpu_limit.max) - Number(data.cpu_limit.current_used ?? data.cpu_limit.used);
 }
 
+export function getAvailableNetBytes(data: API.v1.AccountObject): number {
+	return Number(data.net_limit.max) - Number(data.net_limit.current_used ?? data.net_limit.used);
+}
+
 // Raise alerts before an account (or the payer) runs out:
 // - lease-expiring: the lease carrying most of its CPU/NET expires soon and was not renewed
 //   (renewal normally happens hours earlier, so this means renewal is failing);
@@ -51,7 +57,11 @@ export async function checkAccountHealth(
 
 	if (options.orders) {
 		const leaseMinutes = options.leaseExpiryMinutes ?? ALERT_LEASE_EXPIRY_MINUTES;
-		const lease = getLeaseRenewals(options.orders, now, leaseMinutes);
+		const lease = getLeaseRenewals(options.orders, now, leaseMinutes, {
+			data,
+			minCpuUs: options.minCpuUs,
+			minNetBytes: options.minNetBytes
+		});
 		const leaseKey = `lease-expiring:${account}`;
 		if (lease.cpuRequired || lease.netRequired) {
 			const kinds = [lease.cpuRequired && 'CPU', lease.netRequired && 'NET'].filter(Boolean);

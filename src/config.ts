@@ -261,9 +261,10 @@ export const MANAGER_SELF_CHECK_TIMEOUT_SECONDS = envNumber(
 	'MANAGER_SELF_CHECK_TIMEOUT_SECONDS',
 	120
 );
-// Below this much available CPU the payer cannot sponsor other accounts: the manager rescues
-// the payer first and skips managed accounts for that cycle.
+// Below this much available CPU or NET the payer cannot sponsor other accounts: the manager
+// rescues the payer first and skips managed accounts for that cycle.
 export const MANAGER_PAYER_RESERVE_MS = envNumber('MANAGER_PAYER_RESERVE_MS', 3);
+export const MANAGER_PAYER_RESERVE_KB = envNumber('MANAGER_PAYER_RESERVE_KB', 5);
 
 // Alerts: logged at error level, and POSTed as JSON to ALERT_WEBHOOK_URL when it is set.
 export const ALERT_WEBHOOK_URL = process.env.ALERT_WEBHOOK_URL;

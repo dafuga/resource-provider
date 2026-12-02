@@ -3,6 +3,7 @@ import { Resources } from '@wharfkit/resources';
 
 import { AccountRequiredResources } from './actions/powerup';
 import { getClient } from './client';
+import { getEffectiveAvailableResources, type PowerupOrder } from './leases';
 
 import { ManagedAccount } from '$lib/db/models/manager/account';
 import { generalLog, managerLog } from '$lib/logger';
@@ -129,18 +130,28 @@ export function getAccountRequiredResources(
 export function getPurchaseAmounts(
 	managed: ManagedAccount,
 	data: API.v1.AccountObject,
-	required: AccountRequiredResources
+	required: AccountRequiredResources,
+	options: { orders?: PowerupOrder[]; now?: number } = {}
 ): { ms: Int64; kb: Int64 } {
 	const resources = getAccountCurrentResources(data);
-	const deficit = (current: Int64, minimumUnits: Int64) => {
-		const missing = Number(minimumUnits) - Number(current);
+	const effective = options.orders
+		? getEffectiveAvailableResources(data, options.orders, options.now)
+		: undefined;
+	const cpuCurrent = effective
+		? Math.min(Number(resources.cpu), effective.cpuUs)
+		: Number(resources.cpu);
+	const netCurrent = effective
+		? Math.min(Number(resources.net), effective.netBytes)
+		: Number(resources.net);
+	const deficit = (current: number, minimumUnits: Int64) => {
+		const missing = Number(minimumUnits) - current;
 		return missing > 0 ? Math.ceil(missing / 1000) : 0;
 	};
 	const ms = required.cpuRequired
-		? Number(managed.inc_ms) + deficit(resources.cpu, managed.min_ms.multiplying(1000))
+		? Number(managed.inc_ms) + deficit(cpuCurrent, managed.min_ms.multiplying(1000))
 		: Number(managed.inc_ms);
 	const kb = required.netRequired
-		? Number(managed.inc_kb) + deficit(resources.net, managed.min_kb.multiplying(1000))
+		? Number(managed.inc_kb) + deficit(netCurrent, managed.min_kb.multiplying(1000))
 		: Number(managed.inc_kb);
 	return { ms: Int64.from(ms), kb: Int64.from(kb) };
 }

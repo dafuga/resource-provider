@@ -77,6 +77,7 @@ export async function manageAccountResources(
 		await checkAccountHealth(data, {
 			role: 'managed',
 			minCpuUs: Number(managed.min_ms) * 1000,
+			minNetBytes: Number(managed.min_kb) * 1000,
 			orders
 		});
 		if (inPowerupCooldown(name)) {
@@ -84,7 +85,7 @@ export async function manageAccountResources(
 			return;
 		}
 		const requiredResources = await getRequiredResourcesWithRenewals(managed, data, { orders });
-		const amounts = getPurchaseAmounts(managed, data, requiredResources);
+		const amounts = getPurchaseAmounts(managed, data, requiredResources, { orders });
 		const actions: Action[] = [];
 		let ramPurchase: { bytes: number; cost: number } | undefined;
 		const params = getPowerupParams(
