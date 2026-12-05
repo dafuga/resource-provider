@@ -10,17 +10,28 @@ import { fundManagedBalances, fundManagerPayer } from './manage/funding';
 import { managed } from '$api/v2/manager';
 import { v2ManagedAccountType } from '$api/v2/manager/types';
 import { type Alerts, alerts as defaultAlerts } from '$lib/alerts';
-import { checkAccountHealth, checkSelfManagementHeartbeat, getAvailableCpuUs } from '$lib/health';
+import {
+	checkAccountHealth,
+	checkSelfManagementHeartbeat,
+	getAvailableCpuUs,
+	getAvailableNetBytes
+} from '$lib/health';
 import { getApp, startApp } from '$lib/http';
 import { managerLog } from '$lib/logger';
 import { objectify } from '$lib/utils';
 import { getClient } from '$lib/wharf/client';
-import { getPowerupOrders, type PowerupOrder } from '$lib/wharf/leases';
+import {
+	getEffectiveAvailableResources,
+	getPowerupOrders,
+	type PowerupOrder
+} from '$lib/wharf/leases';
 import { getManagerSession } from '$lib/wharf/session';
 import {
 	ENABLE_RESOURCE_MANAGER,
 	MANAGER_CRONJOB,
+	MANAGER_MIN_KB,
 	MANAGER_MIN_MS,
+	MANAGER_PAYER_RESERVE_KB,
 	MANAGER_PAYER_RESERVE_MS
 } from 'src/config';
 import { getSelfManagementStatus, runSelfManagementCheck } from 'src/self-management';
@@ -45,20 +56,30 @@ export interface ManagerCycleDeps {
 	rescuePayer?: () => Promise<void>;
 	selfStatus?: () => { enabled: boolean; startedAt: number; lastCompletedAt?: number };
 	payerMinCpuUs?: number;
+	payerMinNetBytes?: number;
 	payerReserveUs?: number;
+	payerReserveNetBytes?: number;
+	now?: number;
 	alerts?: Alerts;
 }
 
-// The payer pays the CPU of every powerup it sends. Below the reserve it cannot sponsor
-// anyone, but its own powerup still lands, so rescue it first. Returns whether the payer
-// can cover managed accounts this cycle.
+// The payer pays the CPU and NET of every powerup it sends. Below either reserve (including
+// after any already-expired unpruned powerup orders drop on the next powerup) it cannot
+// sponsor anyone, but its own powerup still lands, so rescue it first. Returns whether the
+// payer can cover managed accounts this cycle.
 export async function ensurePayerCanPay(
 	manager: Session,
 	deps: ManagerCycleDeps
 ): Promise<boolean> {
 	const alerts = deps.alerts ?? defaultAlerts;
 	const actor = String(manager.actor);
+	const now = deps.now ?? Date.now();
 	const reserveUs = deps.payerReserveUs ?? MANAGER_PAYER_RESERVE_MS * 1000;
+	const reserveNetBytes = deps.payerReserveNetBytes ?? MANAGER_PAYER_RESERVE_KB * 1000;
+	const effectiveOf = (data: API.v1.AccountObject, orders?: PowerupOrder[]) =>
+		orders
+			? getEffectiveAvailableResources(data, orders, now)
+			: { cpuUs: getAvailableCpuUs(data), netBytes: getAvailableNetBytes(data) };
 	try {
 		const data = await deps.getAccount(actor);
 		const orders = await deps.getOrders(actor).catch(() => {
@@ -68,7 +89,9 @@ export async function ensurePayerCanPay(
 		await checkAccountHealth(data, {
 			role: 'payer',
 			minCpuUs: deps.payerMinCpuUs ?? MANAGER_MIN_MS * 1000,
+			minNetBytes: deps.payerMinNetBytes ?? MANAGER_MIN_KB * 1000,
 			orders,
+			now,
 			alerts
 		});
 		await deps.fundPayer?.(data, alerts).catch(() =>
@@ -81,16 +104,28 @@ export async function ensurePayerCanPay(
 			await checkSelfManagementHeartbeat(status.lastCompletedAt, status.startedAt, { alerts });
 		}
 
-		const available = getAvailableCpuUs(data);
+		const available = effectiveOf(data, orders);
+		const cpuLow = available.cpuUs < reserveUs;
+		const netLow = available.netBytes < reserveNetBytes;
 		const dryKey = `payer-dry:${actor}`;
-		if (available >= reserveUs) {
+		if (!cpuLow && !netLow) {
 			await alerts.resolve(dryKey, `payer ${actor} can pay for managed accounts again`);
 			return true;
 		}
+		const reasons: string[] = [];
+		if (cpuLow) reasons.push(`${Math.round(available.cpuUs)} us CPU (reserve ${reserveUs} us)`);
+		if (netLow)
+			reasons.push(`${Math.round(available.netBytes)} B NET (reserve ${reserveNetBytes} B)`);
 		await alerts.raise(
 			dryKey,
-			`payer ${actor} has ${available} us CPU, below the ${reserveUs} us reserve needed to pay for managed accounts`,
-			{ account: actor, availableUs: available, reserveUs }
+			`payer ${actor} is below reserve needed to pay for managed accounts: ${reasons.join(', ')}`,
+			{
+				account: actor,
+				availableUs: available.cpuUs,
+				reserveUs,
+				availableNetBytes: available.netBytes,
+				reserveNetBytes
+			}
 		);
 		if (!deps.rescuePayer) {
 			return false;
@@ -98,7 +133,10 @@ export async function ensurePayerCanPay(
 		await deps
 			.rescuePayer()
 			.catch((error) => managerLog.error('Payer rescue failed', { error: String(error) }));
-		return getAvailableCpuUs(await deps.getAccount(actor)) >= reserveUs;
+		const afterData = await deps.getAccount(actor);
+		const afterOrders = await deps.getOrders(actor).catch(() => undefined);
+		const after = effectiveOf(afterData, afterOrders);
+		return after.cpuUs >= reserveUs && after.netBytes >= reserveNetBytes;
 	} catch (error) {
 		// Unknown payer state should not stop the managed accounts from being tried.
 		managerLog.error('Payer check failed', { account: actor, error: String(error) });
@@ -112,7 +150,7 @@ export async function runManagerCycle(deps: ManagerCycleDeps) {
 	const managerContext = await deps.getContext();
 	if (!payerCanPay) {
 		managerLog.error(
-			`Payer ${manager.actor} is out of CPU; skipping ${managerContext.managedAccounts.length} managed account(s) until it recovers`
+			`Payer ${manager.actor} is out of CPU/NET; skipping ${managerContext.managedAccounts.length} managed account(s) until it recovers`
 		);
 		return;
 	}

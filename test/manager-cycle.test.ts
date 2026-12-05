@@ -127,6 +127,91 @@ describe('manager cycle with the payer out of CPU (Nov 14 12:07-16:29 UTC)', () 
 	});
 });
 
+describe('manager cycle with the payer out of NET or holding an unpruned expired NET lease (Dec 2)', () => {
+	it('rescues the payer first and skips managed accounts when NET is below reserve', async () => {
+		const dryNet = accountData('rsfui4ahy.gm', { max: 38_000_000, used: 0 }, '21005.0000 EOS', {
+			net: { max: 20_000_000, used: 22_000_000 }
+		});
+		const t = deps([dryNet]);
+		await runManagerCycle(t.cycle);
+		expect(t.rescues()).toBe(1);
+		expect(t.managed).toEqual([]);
+		expect(t.alerts.isActive('payer-dry:rsfui4ahy.gm')).toBeTrue();
+	});
+
+	it('detects an already-expired unpruned NET lease, rescues the payer, and then runs managed accounts', async () => {
+		const now = Date.parse('2026-12-02T04:42:00Z');
+		// get_account still counts the expired 7M NET lease until a powerup prunes it.
+		const beforeRescue = accountData(
+			'rsfui4ahy.gm',
+			{ max: 62_000_000, used: 29_000_000 },
+			'21005.0000 EOS',
+			{
+				net: { max: 30_436_225, used: 22_442_439 },
+				totalResources: { net_weight: '1974.3937 EOS' }
+			}
+		);
+		const afterRescue = accountData(
+			'rsfui4ahy.gm',
+			{ max: 62_000_000, used: 29_000_000 },
+			'21005.0000 EOS',
+			{
+				net: { max: 30_436_225, used: 22_442_439 },
+				totalResources: { net_weight: '1974.3937 EOS' }
+			}
+		);
+		const expiredOrders: PowerupOrder[] = [
+			{
+				owner: 'rsfui4ahy.gm',
+				cpu_weight: 0,
+				net_weight: 6_996_213,
+				expires: '2026-12-02T03:52:31'
+			},
+			{
+				owner: 'rsfui4ahy.gm',
+				cpu_weight: 0,
+				net_weight: 3_473_131,
+				expires: '2026-12-02T09:37:31'
+			},
+			{
+				owner: 'rsfui4ahy.gm',
+				cpu_weight: 0,
+				net_weight: 9_124_593,
+				expires: '2026-12-02T17:37:01'
+			}
+		];
+		const rescuedOrders: PowerupOrder[] = [
+			{
+				owner: 'rsfui4ahy.gm',
+				cpu_weight: 0,
+				net_weight: 3_473_131,
+				expires: '2026-12-02T09:37:31'
+			},
+			{
+				owner: 'rsfui4ahy.gm',
+				cpu_weight: 0,
+				net_weight: 9_124_593,
+				expires: '2026-12-02T17:37:01'
+			},
+			{
+				owner: 'rsfui4ahy.gm',
+				cpu_weight: 0,
+				net_weight: 6_996_213,
+				expires: '2026-12-03T04:42:00'
+			}
+		];
+		const orderSnapshots = [expiredOrders, rescuedOrders];
+		const t = deps([beforeRescue, afterRescue], {
+			now,
+			getOrders: async () =>
+				orderSnapshots.length > 1 ? orderSnapshots.shift()! : orderSnapshots[0]
+		});
+		await runManagerCycle(t.cycle);
+		expect(t.rescues()).toBe(1);
+		expect(t.managed).toEqual(['5ip24l2kc.gm', 'rngoracle.gm', 'pigracing.gm']);
+	});
+});
+
 describe('payer renews its own CPU well before expiry', () => {
 	// rsfui4ahy.gm's CPU order bought 2026-11-13 10:52:31 expired 2026-11-14 10:52:31.
 	const orders: PowerupOrder[] = [
