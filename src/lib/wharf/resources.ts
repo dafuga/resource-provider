@@ -3,6 +3,7 @@ import { Resources } from '@wharfkit/resources';
 
 import { AccountRequiredResources } from './actions/powerup';
 import { getClient } from './client';
+import { getEffectiveAvailableResources, type PowerupOrder } from './leases';
 
 import { ManagedAccount } from '$lib/db/models/manager/account';
 import { generalLog, managerLog } from '$lib/logger';
@@ -129,18 +130,28 @@ export function getAccountRequiredResources(
 export function getPurchaseAmounts(
 	managed: ManagedAccount,
 	data: API.v1.AccountObject,
-	required: AccountRequiredResources
+	required: AccountRequiredResources,
+	options: { orders?: PowerupOrder[]; now?: number } = {}
 ): { ms: Int64; kb: Int64 } {
 	const resources = getAccountCurrentResources(data);
-	const deficit = (current: Int64, minimumUnits: Int64) => {
-		const missing = Number(minimumUnits) - Number(current);
+	const effective = options.orders
+		? getEffectiveAvailableResources(data, options.orders, options.now)
+		: undefined;
+	const cpuCurrent = effective
+		? Math.min(Number(resources.cpu), effective.cpuUs)
+		: Number(resources.cpu);
+	const netCurrent = effective
+		? Math.min(Number(resources.net), effective.netBytes)
+		: Number(resources.net);
+	const deficit = (current: number, minimumUnits: Int64) => {
+		const missing = Number(minimumUnits) - current;
 		return missing > 0 ? Math.ceil(missing / 1000) : 0;
 	};
 	const ms = required.cpuRequired
-		? Number(managed.inc_ms) + deficit(resources.cpu, managed.min_ms.multiplying(1000))
+		? Number(managed.inc_ms) + deficit(cpuCurrent, managed.min_ms.multiplying(1000))
 		: Number(managed.inc_ms);
 	const kb = required.netRequired
-		? Number(managed.inc_kb) + deficit(resources.net, managed.min_kb.multiplying(1000))
+		? Number(managed.inc_kb) + deficit(netCurrent, managed.min_kb.multiplying(1000))
 		: Number(managed.inc_kb);
 	return { ms: Int64.from(ms), kb: Int64.from(kb) };
 }
@@ -179,6 +190,28 @@ export async function getRamMarket(): Promise<{ base: number; quote: number }> {
 
 export function ramPurchaseAllowed(cost: number, maxFee = MANAGED_ACCOUNT_RAM_MAX_FEE): boolean {
 	return Number.isFinite(cost) && cost <= maxFee;
+}
+
+// The part of a wanted RAM purchase that fits the per-purchase max. An account far below its
+// floor gets the largest buy that fits, and later cycles buy the rest. bytes is 0 when nothing
+// can be bought (no budget, or the market could not be priced).
+export function fitRamPurchase(
+	wanted: number,
+	base: number,
+	quote: number,
+	maxFee = MANAGED_ACCOUNT_RAM_MAX_FEE
+): { bytes: number; cost: number } {
+	const nothing = { bytes: 0, cost: 0 };
+	if (!(base > 0 && quote > 0)) return nothing;
+	const cost = estimateRamCost(wanted, base, quote);
+	if (ramPurchaseAllowed(cost, maxFee)) return { bytes: wanted, cost };
+	// estimateRamCost solved for bytes.
+	const spend = maxFee / 1.005;
+	let bytes = Math.min(wanted, Math.floor((base * spend) / (quote + spend)));
+	// Floating point can land a hair over the max.
+	while (bytes > 0 && !ramPurchaseAllowed(estimateRamCost(bytes, base, quote), maxFee)) bytes--;
+	if (!(bytes > 0)) return nothing;
+	return { bytes, cost: estimateRamCost(bytes, base, quote) };
 }
 
 // The account's own rolling-24h RAM spend cap, or the default when it has none. 0 = no cap.

@@ -12,7 +12,7 @@
 		"prettier": "prettier --check .",
 		"eslint": "eslint .",
 		"format": "prettier --write .",
-		"test": "bun test"
+		"test": "bun --env-file=./test/.env.test test"
 	},
 	"devDependencies": {
 		"@types/bun": "^1.2.16",

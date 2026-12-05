@@ -70,6 +70,7 @@ export async function manageSelfResources(session: Session, config: SelfManageme
 	await checkAccountHealth(data, {
 		role: 'payer',
 		minCpuUs: config.minMs * 1000,
+		minNetBytes: config.minKb * 1000,
 		orders
 	});
 
@@ -77,13 +78,13 @@ export async function manageSelfResources(session: Session, config: SelfManageme
 		generalLog.debug('powerup cooldown active, skipping', { account: String(actor) });
 		return;
 	}
-	// The payer renews its own leases well ahead of expiry: if its CPU runs out it can still
-	// rescue itself, but it cannot pay for any other account until it does.
+	// The payer renews its own leases well ahead of expiry: if its CPU or NET runs out it can
+	// still rescue itself, but it cannot pay for any other account until it does.
 	const requiredResources = await getRequiredResourcesWithRenewals(managed, data, {
 		orders,
 		windowMinutes: config.renewBeforeExpiryMinutes ?? MANAGER_SELF_RENEW_BEFORE_EXPIRY_MINUTES
 	});
-	const amounts = getPurchaseAmounts(managed, data, requiredResources);
+	const amounts = getPurchaseAmounts(managed, data, requiredResources, { orders });
 	const sampleUsage = await getSampledUsage();
 	const powerup = await getResourcesClient().v1.powerup.get_state();
 
